@@ -6,26 +6,77 @@
   <title>404 — Seite nicht gefunden | KERS</title>
   <meta name="robots" content="noindex">
   <meta name="color-scheme" content="light dark">
-  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="/assets/css/style.css">
-  <script src="/assets/js/theme-init.js"></script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b4531a'/%3E%3Cpath d='M20 16v32M20 32l16-16M20 32l17 16' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <!-- Bewusst ohne externe Dateien: GitHub Pages liefert diese Seite für
+       beliebige Pfadtiefen aus, deshalb würde jeder relative wie absolute
+       Pfad zu style.css irgendwann ins Leere greifen. -->
+  <style>
+    :root {
+      --bg: #fbfaf8; --surface: #ffffff; --border: #e2ded7;
+      --text: #1c1a17; --text-soft: #55504a; --accent: #b4531a;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e0f12; --surface: #16181d; --border: #272b33;
+        --text: #e9eaec; --text-soft: #a8aeb8; --accent: #ff9145;
+        color-scheme: dark;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+      text-align: center;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: clamp(4rem, 16vw, 8rem);
+      line-height: 1;
+      letter-spacing: -.04em;
+      color: var(--accent);
+      margin: 0 0 .1em;
+    }
+    h1 { font-size: clamp(1.4rem, 4vw, 2rem); letter-spacing: -.02em; margin: 0 0 .5rem; }
+    p { color: var(--text-soft); max-width: 42ch; margin: 0 auto 1.75rem; }
+    a {
+      display: inline-block;
+      padding: .68rem 1.25rem;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 550;
+      text-decoration: none;
+    }
+    @media (prefers-color-scheme: dark) { a { color: #17120d; } }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  </style>
 </head>
 <body>
-  <main class="wrap center-screen">
-    <div>
-      <p class="code">404</p>
-      <h1>Hier ist nichts.</h1>
-      <p style="color:var(--text-soft);max-width:42ch;margin-inline:auto;">
-        Die Seite gibt es nicht (mehr). Kein DNS-Problem, versprochen.
-      </p>
-      <p style="margin-top:1.5rem;">
-        <a class="btn btn--primary" href="/">Zur Startseite</a>
-      </p>
-    </div>
+  <main>
+    <p class="code">404</p>
+    <h1>Hier ist nichts.</h1>
+    <p>Die Seite gibt es nicht (mehr). Kein DNS-Problem, versprochen.</p>
+    <!-- Ziel wird per Skript auf das Wurzelverzeichnis der Seite gesetzt,
+         damit der Link auch unter /KERS_Homepage/ stimmt. -->
+    <a id="home" href="/">Zur Startseite</a>
   </main>
-  <script src="/assets/js/main.js" defer></script>
+  <script>
+    (function () {
+      // Auf github.io liegt die Seite unter /<repo>/ – dort muss der Link hin.
+      var parts = location.pathname.split("/").filter(Boolean);
+      var base = location.hostname.endsWith("github.io") && parts.length ? "/" + parts[0] + "/" : "/";
+      document.getElementById("home").setAttribute("href", base);
+    })();
+  </script>
 </body>
 </html>

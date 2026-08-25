@@ -51,14 +51,14 @@ Konkret offen:
 
 | Wo | Was |
 |---|---|
-| `index.html` — Hero | Lehrjahr |
-| `index.html` — Über mich | Ausbildungsbetrieb, Einstiegsgeschichte, Hobbys |
-| `index.html` — Fakten | Region |
+| `index.html` — Über mich | Ausbildungsbetrieb, Einstiegsgeschichte |
 | `index.html` — Werdegang | Jahreszahlen und Stationen |
 | `index.html` — Skills | Streiche, was du nicht wirklich nutzt |
-| `index.html` — Projekte | Homelab-Beschreibung, drittes Projekt |
 | `index.html` — Kontakt | `DEIN_DISCORD_NAME`, `DEIN_TWITCH_NAME` |
-| `rechtliches.html` | Betreiberangaben, Hoster |
+| `rechtliches.html` | Betreiberangaben |
+
+Bereits eingetragen: Alias KERS, Hessen, 1. Lehrjahr, GitHub-Profil und die
+Projektkarten (verweisen auf die echten Repositories).
 
 ### Discord und Twitch
 
@@ -68,6 +68,21 @@ Konkret offen:
   Attribut `data-copy="DEIN_DISCORD_NAME"` **und** im sichtbaren Text ein.
   Wenn du lieber auf einen Server verlinkst, mach aus dem `<button>` ein
   `<a href="https://discord.gg/…">`.
+
+## Projekte pflegen
+
+Die Karten unter „Woran ich schraube" verlinken direkt auf die Repositories:
+KERS Subsystems, LocalChat4Fun, Moving Head über ESP32, BetterPortal, die
+Projektseite zu KERS Subsystems, KERIA-AI und diese Homepage.
+
+Eine Karte besteht aus Titel-Link, Beschreibung, `.tags` und `.card__links`.
+Neues Projekt: einen `<article class="card card--link">`-Block kopieren und
+Titel, Text, Tags und Links austauschen. Optional darüber ein
+`<p class="card__kicker">` für eine Einordnung wie „Hauptprojekt".
+
+Wichtig: der Titel-Link spannt per `::after` die ganze Karte als Klickfläche
+auf. Die Links in `.card__links` liegen deshalb per `z-index` darüber — diese
+Regel nicht entfernen, sonst sind sie nicht mehr anklickbar.
 
 ## Design anpassen
 
@@ -93,14 +108,18 @@ Umschalter, wird die Wahl in `localStorage` gemerkt.
 
 ## Veröffentlichen mit GitHub Pages
 
-1. Repo-Einstellungen → **Pages**
+1. Im Repository auf **Settings → Pages**
 2. *Source*: `Deploy from a branch`
-3. Branch: `main` (oder der Branch, auf dem die Seite liegt), Ordner `/ (root)`
-4. Speichern — nach ein paar Minuten liegt die Seite unter
+3. Branch: `claude/personal-homepage-fnxwwv`, Ordner `/ (root)`
+4. **Save** — nach ein bis zwei Minuten liegt die Seite unter
    `https://kersex.github.io/KERS_Homepage/`
 
 Die Datei `.nojekyll` liegt bereits im Repo, damit GitHub die Dateien
 unverändert ausliefert.
+
+Die `404.html` kommt bewusst ohne externe CSS-Datei aus: GitHub Pages liefert
+sie für beliebige Pfadtiefen aus, ein Pfad zu `style.css` würde deshalb je
+nach aufgerufener Adresse ins Leere greifen.
 
 ## Datenschutz-Hinweis
 
