@@ -108,18 +108,27 @@ Umschalter, wird die Wahl in `localStorage` gemerkt.
 
 ## Veröffentlichen mit GitHub Pages
 
-1. Im Repository auf **Settings → Pages**
-2. *Source*: `Deploy from a branch`
-3. Branch: `claude/personal-homepage-fnxwwv`, Ordner `/ (root)`
-4. **Save** — nach ein bis zwei Minuten liegt die Seite unter
-   `https://kersex.github.io/KERS_Homepage/`
+Im Repo liegt der Workflow `.github/workflows/pages.yml`, der die Seite bei
+jedem Push auf diesen Branch veröffentlicht. **Einmalig** muss Pages aber von
+Hand freigeschaltet werden — der Workflow-Token darf das nicht selbst:
+
+1. **Settings → Pages**
+2. Unter *Build and deployment* bei *Source* **GitHub Actions** auswählen
+3. Fertig. Beim nächsten Push (oder über *Actions → Deploy zu GitHub Pages →
+   Run workflow*) läuft der Deploy durch.
+
+Danach liegt die Seite unter `https://kersex.github.io/KERS_Homepage/`.
+
+Alternative ohne Workflow: bei *Source* stattdessen `Deploy from a branch`
+wählen, Branch `claude/personal-homepage-fnxwwv`, Ordner `/ (root)`. Dann kann
+`.github/workflows/pages.yml` gelöscht werden.
 
 Die Datei `.nojekyll` liegt bereits im Repo, damit GitHub die Dateien
 unverändert ausliefert.
 
 Die `404.html` kommt bewusst ohne externe CSS-Datei aus: GitHub Pages liefert
-sie für beliebige Pfadtiefen aus, ein Pfad zu `style.css` würde deshalb je
-nach aufgerufener Adresse ins Leere greifen.
+sie für beliebige Pfadtiefen aus, ein Pfad zu `style.css` würde deshalb je nach
+aufgerufener Adresse ins Leere greifen.
 
 ## Datenschutz-Hinweis
 
