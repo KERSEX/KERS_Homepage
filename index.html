@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KERS — Fachinformatiker für Systemintegration (Azubi)</title>
+  <meta name="description" content="Persönliche Seite von KERS: Auszubildender Fachinformatiker für Systemintegration. Projekte, Notizen und Kontakt.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="author" content="KERS">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="KERS — Fachinformatiker für Systemintegration (Azubi)">
+  <meta property="og:description" content="Projekte, Notizen und Kontakt von KERS.">
+  <meta property="og:locale" content="de_DE">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/theme-init.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a class="brand" href="index.html">
+          <span class="brand__mark" aria-hidden="true">K</span>
+          <span class="brand__name">KERS<span class="brand__dot">.</span></span>
+        </a>
+
+        <ul class="nav__links" id="nav-links" data-open="false">
+          <li><a href="#ueber">Über mich</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projekte">Projekte</a></li>
+          <li><a href="blog/index.html">Notizen</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+
+        <div class="nav__actions">
+          <button class="icon-btn" type="button" data-theme-toggle aria-label="Design umschalten" aria-pressed="false">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          </button>
+          <button class="icon-btn nav__toggle" type="button" data-nav-toggle aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav-links">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ================= Hero ================= -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero__grid">
+          <div>
+            <p class="status">
+              <span class="status__pulse" aria-hidden="true"></span>
+              Azubi im <span class="ph">1./2./3.</span> Lehrjahr
+            </p>
+
+            <h1>Moin, ich bin <span class="accent">KERS</span>.</h1>
+
+            <p class="hero__lead">
+              Auszubildender Fachinformatiker für Systemintegration. Ich baue,
+              verkabele und repariere Dinge — beruflich Netzwerke und Server,
+              privat alles, was sich irgendwie automatisieren lässt.
+            </p>
+
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="#projekte">
+                Projekte ansehen
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a class="btn btn--ghost" href="#kontakt">Kontakt</a>
+            </div>
+          </div>
+
+          <div class="terminal" aria-hidden="true">
+            <div class="terminal__bar">
+              <span class="terminal__dot"></span>
+              <span class="terminal__dot"></span>
+              <span class="terminal__dot"></span>
+              <span class="terminal__title">kers@homelab: ~</span>
+            </div>
+            <pre class="terminal__body"><span class="c-dim">$</span> whoami --short
+
+{
+  <span class="c-key">"alias"</span>:    <span class="c-str">"KERS"</span>,
+  <span class="c-key">"beruf"</span>:    <span class="c-str">"FISI, in Ausbildung"</span>,
+  <span class="c-key">"themen"</span>:   [<span class="c-str">"Netzwerk"</span>, <span class="c-str">"Linux"</span>, <span class="c-str">"Homelab"</span>],
+  <span class="c-key">"status"</span>:   <span class="c-str">"lernt gerade dazu"</span>
+}
+
+<span class="c-dim">$</span> <span class="terminal__caret"></span></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Über mich ================= -->
+    <section class="section section--alt" id="ueber">
+      <div class="wrap">
+        <div class="about" data-reveal>
+          <div class="about__text">
+            <p class="eyebrow">Über mich</p>
+            <h2>Vom Kabel bis zum Skript.</h2>
+
+            <p>
+              Ich mache eine Ausbildung zum Fachinformatiker für Systemintegration
+              bei <span class="ph">[Ausbildungsbetrieb oder „einem Unternehmen aus der Region"]</span>.
+              Das heißt: Netzwerke, Server, Clients, Nutzer — und die Frage, warum
+              es gestern noch lief.
+            </p>
+
+            <p>
+              Angefangen hat es mit <span class="ph">[deine Anfangsgeschichte: erster
+              eigener PC, Server für Freunde, Minecraft-Server, kaputtes Notebook …]</span>.
+              Daraus ist ein Hobby geworden, aus dem Hobby ein Beruf. Am liebsten
+              arbeite ich an Dingen, die man danach anfassen oder wenigstens
+              anpingen kann.
+            </p>
+
+            <p>
+              Neben der Arbeit läuft bei mir <span class="ph">[Homelab, Gaming,
+              Streaming, Sport, Musik …]</span>. Auf Twitch bin ich ab und zu live,
+              und auf Discord meistens erreichbar.
+            </p>
+
+            <div class="note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+              <p>
+                <strong>Hinweis an dich selbst:</strong> Alles orange
+                Markierte ist ein Platzhalter. Text austauschen, die
+                <code>&lt;span class="ph"&gt;</code>-Markierung mit entfernen —
+                fertig. Details stehen in der <code>README.md</code>.
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <ul class="facts">
+              <li><span class="k">Alias</span><span class="v">KERS</span></li>
+              <li><span class="k">Beruf</span><span class="v">Fachinformatiker für Systemintegration (in Ausbildung)</span></li>
+              <li><span class="k">Region</span><span class="v ph">[Stadt oder Bundesland]</span></li>
+              <li><span class="k">Fokus</span><span class="v">Netzwerk, Linux, Automatisierung</span></li>
+              <li><span class="k">Sprachen</span><span class="v">Deutsch, Englisch</span></li>
+              <li><span class="k">Status</span><span class="v">Nicht auf Jobsuche — Austausch trotzdem gern</span></li>
+            </ul>
+
+            <h3 style="margin-top:2.25rem;font-family:var(--font-mono);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-faint);">Werdegang</h3>
+            <ul class="timeline">
+              <li data-current="true">
+                <span class="timeline__when ph">[Jahr] – heute</span>
+                <span class="timeline__what">Ausbildung zum FISI</span>
+                <p class="ph">[Was du dort machst: Support, Netzwerk, Serverbetreuung, Projekte …]</p>
+              </li>
+              <li>
+                <span class="timeline__when ph">[Jahr]</span>
+                <span class="timeline__what ph">[Schulabschluss / Praktikum]</span>
+                <p class="ph">[Kurz beschreiben — oder diesen Eintrag löschen.]</p>
+              </li>
+              <li>
+                <span class="timeline__when ph">[Jahr]</span>
+                <span class="timeline__what">Erstes eigenes Projekt</span>
+                <p class="ph">[Womit alles angefangen hat.]</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Skills ================= -->
+    <section class="section" id="skills">
+      <div class="wrap">
+        <div class="section__head" data-reveal>
+          <p class="eyebrow">Werkzeugkasten</p>
+          <h2>Womit ich arbeite</h2>
+          <p>
+            Eine ehrliche Liste statt Prozentbalken: Was hier steht, habe ich
+            schon eingesetzt. Was fehlt, kommt noch. Streiche, was nicht passt.
+          </p>
+        </div>
+
+        <div class="skills" data-reveal>
+          <div class="card">
+            <div class="card__icon" aria-hidden="true">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="6" rx="2"/><rect x="2" y="14" width="20" height="6" rx="2"/><path d="M6 7h.01M6 17h.01"/></svg>
+            </div>
+            <h3>Systeme &amp; Server</h3>
+            <ul class="tags">
+              <li class="tag">Windows Server</li>
+              <li class="tag">Active Directory</li>
+              <li class="tag">Linux (Debian/Ubuntu)</li>
+              <li class="tag">Proxmox</li>
+              <li class="tag">Hyper-V</li>
+              <li class="tag">Docker</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card__icon" aria-hidden="true">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z"/></svg>
+            </div>
+            <h3>Netzwerk</h3>
+            <ul class="tags">
+              <li class="tag">TCP/IP</li>
+              <li class="tag">VLAN</li>
+              <li class="tag">DHCP / DNS</li>
+              <li class="tag">VPN</li>
+              <li class="tag">Firewall</li>
+              <li class="tag">WLAN</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card__icon" aria-hidden="true">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg>
+            </div>
+            <h3>Skripting &amp; Code</h3>
+            <ul class="tags">
+              <li class="tag">PowerShell</li>
+              <li class="tag">Bash</li>
+              <li class="tag">Python</li>
+              <li class="tag">HTML / CSS</li>
+              <li class="tag">Git</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card__icon" aria-hidden="true">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg>
+            </div>
+            <h3>Betrieb &amp; Sicherheit</h3>
+            <ul class="tags">
+              <li class="tag">Backup &amp; Restore</li>
+              <li class="tag">Monitoring</li>
+              <li class="tag">Ticketsystem</li>
+              <li class="tag">Doku</li>
+              <li class="tag">1st/2nd-Level-Support</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Projekte ================= -->
+    <section class="section section--alt" id="projekte">
+      <div class="wrap">
+        <div class="section__head" data-reveal>
+          <p class="eyebrow">Projekte</p>
+          <h2>Woran ich schraube</h2>
+          <p>
+            Privat gebaut, meistens im Homelab. Ausbildungsinterne Projekte
+            stehen hier bewusst nicht — Betriebsinterna gehören nicht ins Netz.
+          </p>
+        </div>
+
+        <div class="grid" data-reveal>
+          <article class="card card--link">
+            <h3><a href="#projekte">Homelab</a></h3>
+            <p class="ph">
+              [Was läuft bei dir zu Hause? Proxmox-Host, NAS, Pi-hole, Reverse
+              Proxy, Heimautomatisierung … Ein bis zwei Sätze reichen.]
+            </p>
+            <div class="card__foot">
+              <ul class="tags">
+                <li class="tag tag--accent">Infrastruktur</li>
+                <li class="tag ph">[Tool]</li>
+                <li class="tag ph">[Tool]</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card card--link">
+            <h3><a href="#projekte">Diese Homepage</a></h3>
+            <p>
+              Statische Seite ohne Framework und ohne Build-Schritt: reines
+              HTML, CSS und ein bisschen JavaScript. Läuft direkt über GitHub
+              Pages, inklusive Light-/Dark-Theme.
+            </p>
+            <div class="card__foot">
+              <ul class="tags">
+                <li class="tag tag--accent">Web</li>
+                <li class="tag">HTML</li>
+                <li class="tag">CSS</li>
+                <li class="tag">JavaScript</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card card--link">
+            <h3><a href="#projekte" class="ph">[Projekt 3]</a></h3>
+            <p class="ph">
+              [Skript, Bot, Server, Bastelprojekt — beschreibe kurz das Problem
+              und wie du es gelöst hast. Das ist interessanter als eine reine
+              Tool-Aufzählung.]
+            </p>
+            <div class="card__foot">
+              <ul class="tags">
+                <li class="tag ph">[Kategorie]</li>
+                <li class="tag ph">[Tool]</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <p style="margin-top:2rem;">
+          <a class="btn btn--ghost" href="https://github.com/kersex" rel="me noopener" target="_blank">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5a10.5 10.5 0 0 0-3.32 20.47c.53.1.72-.23.72-.5v-1.8c-2.92.63-3.54-1.4-3.54-1.4-.48-1.22-1.17-1.55-1.17-1.55-.96-.65.07-.64.07-.64 1.06.08 1.61 1.09 1.61 1.09.94 1.6 2.47 1.14 3.07.87.1-.68.37-1.14.67-1.4-2.33-.27-4.78-1.17-4.78-5.2 0-1.15.41-2.09 1.09-2.83-.11-.27-.47-1.34.1-2.79 0 0 .88-.28 2.89 1.08a9.98 9.98 0 0 1 5.26 0c2-1.36 2.88-1.08 2.88-1.08.58 1.45.21 2.52.11 2.79.68.74 1.09 1.68 1.09 2.83 0 4.04-2.46 4.93-4.8 5.19.38.33.72.97.72 1.96v2.9c0 .28.19.61.73.5A10.5 10.5 0 0 0 12 1.5z"/></svg>
+            Alle Repositories auf GitHub
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= Notizen ================= -->
+    <section class="section" id="notizen">
+      <div class="wrap">
+        <div class="section__head" data-reveal>
+          <p class="eyebrow">Notizen</p>
+          <h2>Aufgeschrieben, bevor ich es vergesse</h2>
+          <p>
+            Kurze Einträge zu Dingen, die ich gelernt oder repariert habe.
+            Vor allem für mich selbst — vielleicht hilft es jemand anderem.
+          </p>
+        </div>
+
+        <ul class="posts" data-reveal>
+          <li>
+            <a class="post-link" href="blog/willkommen.html">
+              <time datetime="2026-01-01">01.01.2026</time>
+              <span>
+                <h3>Warum diese Seite existiert</h3>
+                <p>Ein eigener Platz im Netz, ohne fremde Plattform dazwischen.</p>
+              </span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ul>
+
+        <p style="margin-top:1.75rem;">
+          <a class="btn btn--ghost" href="blog/index.html">Alle Notizen</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= Kontakt ================= -->
+    <section class="section section--alt" id="kontakt">
+      <div class="wrap">
+        <div class="section__head" data-reveal>
+          <p class="eyebrow">Kontakt</p>
+          <h2>Sag Hallo</h2>
+          <p>
+            Fragen zur Ausbildung, ein Tipp fürs Homelab oder einfach quatschen —
+            am schnellsten geht es über Discord.
+          </p>
+        </div>
+
+        <div class="contact-grid" data-reveal>
+          <a class="contact-card" href="https://github.com/kersex" rel="me noopener" target="_blank">
+            <span class="contact-card__icon" aria-hidden="true">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5a10.5 10.5 0 0 0-3.32 20.47c.53.1.72-.23.72-.5v-1.8c-2.92.63-3.54-1.4-3.54-1.4-.48-1.22-1.17-1.55-1.17-1.55-.96-.65.07-.64.07-.64 1.06.08 1.61 1.09 1.61 1.09.94 1.6 2.47 1.14 3.07.87.1-.68.37-1.14.67-1.4-2.33-.27-4.78-1.17-4.78-5.2 0-1.15.41-2.09 1.09-2.83-.11-.27-.47-1.34.1-2.79 0 0 .88-.28 2.89 1.08a9.98 9.98 0 0 1 5.26 0c2-1.36 2.88-1.08 2.88-1.08.58 1.45.21 2.52.11 2.79.68.74 1.09 1.68 1.09 2.83 0 4.04-2.46 4.93-4.8 5.19.38.33.72.97.72 1.96v2.9c0 .28.19.61.73.5A10.5 10.5 0 0 0 12 1.5z"/></svg>
+            </span>
+            <span>
+              <span class="contact-card__label">GitHub</span>
+              <span class="contact-card__value">github.com/kersex</span>
+            </span>
+          </a>
+
+          <button class="contact-card" type="button" data-copy="DEIN_DISCORD_NAME">
+            <span class="contact-card__icon" aria-hidden="true">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M19.3 5.4A16.7 16.7 0 0 0 15.2 4l-.3.5c1.4.3 2.6.9 3.7 1.6a13.8 13.8 0 0 0-11.3 0c1.1-.7 2.4-1.3 3.7-1.6L10.8 4c-1.5.2-2.9.7-4.1 1.4C4.6 9 4 12.5 4.2 16a16.6 16.6 0 0 0 4.9 2.5l.9-1.4c-.8-.3-1.6-.7-2.3-1.2l.5-.4a11.9 11.9 0 0 0 9.6 0l.5.4c-.7.5-1.5.9-2.3 1.2l.9 1.4c1.8-.5 3.5-1.4 4.9-2.5.3-4-.7-7.5-2.5-10.6zM9.5 14c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.7.8 1.6 1.8c0 1-.7 1.8-1.6 1.8zm5 0c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.7.8 1.6 1.8c0 1-.7 1.8-1.6 1.8z"/></svg>
+            </span>
+            <span style="text-align:left">
+              <span class="contact-card__label">Discord</span>
+              <span class="contact-card__value ph" data-copy-label>[dein_discord_name]</span>
+            </span>
+          </button>
+
+          <a class="contact-card" href="https://twitch.tv/DEIN_TWITCH_NAME" rel="me noopener" target="_blank">
+            <span class="contact-card__icon" aria-hidden="true">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M4.3 3 3 6.4v12.2h4.2V21h2.3l2.4-2.4h3.4L21 14.3V3zm14.9 10.5-2.7 2.7h-3.4l-2.4 2.4v-2.4H7.5V4.7h11.7zM15.9 7.6h1.7v4.8h-1.7zm-4.5 0h1.7v4.8h-1.7z"/></svg>
+            </span>
+            <span>
+              <span class="contact-card__label">Twitch</span>
+              <span class="contact-card__value ph">[dein_twitch_name]</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="note" style="margin-top:1.75rem;" data-reveal>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>
+          <p>
+            Auf dieser Seite stehen bewusst kein Klarname, keine Anschrift und
+            keine Telefonnummer. Behalte das so, wenn du die Platzhalter
+            ausfüllst.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p style="margin:0">© <span data-year>2026</span> KERS</p>
+      <nav aria-label="Fußzeile">
+        <a href="#main">Nach oben</a>
+        <a href="blog/index.html">Notizen</a>
+        <a href="https://github.com/kersex" rel="me noopener" target="_blank">GitHub</a>
+        <a href="rechtliches.html">Rechtliches</a>
+      </nav>
+      <p class="site-footer__meta" style="margin:0">Statisch gebaut. Kein Tracking, keine Cookies.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
