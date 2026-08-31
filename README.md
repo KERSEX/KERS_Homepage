@@ -51,14 +51,17 @@ Konkret offen:
 
 | Wo | Was |
 |---|---|
-| `index.html` — Über mich | Ausbildungsbetrieb, Einstiegsgeschichte |
 | `index.html` — Werdegang | Jahreszahlen und Stationen |
-| `index.html` — Skills | Streiche, was du nicht wirklich nutzt |
 | `index.html` — Kontakt | `DEIN_DISCORD_NAME`, `DEIN_TWITCH_NAME` |
 | `rechtliches.html` | Betreiberangaben |
 
-Bereits eingetragen: Alias KERS, Hessen, 1. Lehrjahr, GitHub-Profil und die
-Projektkarten (verweisen auf die echten Repositories).
+Bereits eingetragen: Alias KERS, Hessen, 1. Lehrjahr, Ausbildungsbetrieb
+(de-bit), Themen Hardware/Linux/Gaming und das GitHub-Profil.
+
+> Der Name des Ausbildungsbetriebs steht als „de-bit" auf der Seite, verlinkt
+> auf de-bit.de. Falls die offizielle Schreibweise anders lautet (z. B. mit
+> Rechtsform), in `index.html` anpassen — an zwei Stellen: Über mich und
+> Werdegang.
 
 ### Discord und Twitch
 
@@ -71,18 +74,31 @@ Projektkarten (verweisen auf die echten Repositories).
 
 ## Projekte pflegen
 
-Die Karten unter „Woran ich schraube" verlinken direkt auf die Repositories:
-KERS Subsystems, LocalChat4Fun, Moving Head über ESP32, BetterPortal, die
-Projektseite zu KERS Subsystems, KERIA-AI und diese Homepage.
+Der Bereich „Woran ich schraube" lädt **alle öffentlichen Repositories live
+von der GitHub-API** (`assets/js/repos.js`). Ein neues Repo erscheint dort von
+allein — es ist nichts von Hand zu pflegen.
 
-Eine Karte besteht aus Titel-Link, Beschreibung, `.tags` und `.card__links`.
-Neues Projekt: einen `<article class="card card--link">`-Block kopieren und
-Titel, Text, Tags und Links austauschen. Optional darüber ein
-`<p class="card__kicker">` für eine Einordnung wie „Hauptprojekt".
+Zwei Dinge lassen sich steuern:
 
-Wichtig: der Titel-Link spannt per `::after` die ganze Karte als Klickfläche
-auf. Die Links in `.card__links` liegen deshalb per `z-index` darüber — diese
-Regel nicht entfernen, sonst sind sie nicht mehr anklickbar.
+* **`TEXTE`** in `repos.js` — eigener Titel, eigene Beschreibung, eigene Tags,
+  ein Kicker („Hauptprojekt") und ein zweiter Link (Projektseite). Greift
+  überall dort, wo GitHub keine oder nur eine knappe Beschreibung hat.
+  Ohne Eintrag nimmt die Karte die GitHub-Beschreibung, die Sprache und bis zu
+  drei Topics.
+* **`REIHENFOLGE`** in `repos.js` — welche Repos zuerst kommen. Alles, was dort
+  nicht steht, folgt danach nach letzter Aktivität sortiert.
+
+Beschreibungen von GitHub werden vor dem Einfügen escaped — sie sind fremde
+Daten und dürfen kein HTML in die Seite bringen.
+
+Im HTML stehen unter `<div id="repos">` sieben feste Karten. Die sind der
+**Fallback**: Sie bleiben stehen, wenn die API nicht erreichbar ist oder das
+Rate-Limit greift (unangemeldet 60 Anfragen pro Stunde und IP). Nicht löschen —
+sonst ist die Sektion im Fehlerfall leer.
+
+Wichtig fürs Markup: der Titel-Link spannt per `::after` die ganze Karte als
+Klickfläche auf. Die Links in `.card__links` liegen deshalb per `z-index`
+darüber — diese Regel nicht entfernen, sonst sind sie nicht mehr anklickbar.
 
 ## Design anpassen
 
