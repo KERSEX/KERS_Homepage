@@ -539,6 +539,55 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2.5rem 0; }
 .card__links a:hover { color: var(--accent-text); border-color: currentColor; }
 .card__links a::before { content: "↗"; font-size: .82em; opacity: .7; }
 
+/* Genau zwei Karten pro Reihe, darunter einspaltig */
+.grid--zwei { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 760px) {
+  .grid--zwei { grid-template-columns: 1fr; }
+}
+
+/* --- Aufklappbarer Rest der Projekte -------------------------------------- */
+.mehr { margin-top: 1.5rem; }
+
+.mehr__schalter {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .68rem 1.25rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-size: .95rem;
+  font-weight: 550;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  transition: background .15s ease, border-color .15s ease;
+}
+.mehr__schalter::-webkit-details-marker { display: none; }
+.mehr__schalter:hover { background: var(--surface-2); }
+.mehr__schalter:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.mehr__zahl { color: var(--text-faint); font-weight: 400; }
+.mehr__pfeil { width: 1.05rem; height: 1.05rem; transition: transform .2s ease; }
+.mehr[open] .mehr__pfeil { transform: rotate(180deg); }
+
+/* Beschriftung wechselt je nach Zustand – ohne JavaScript */
+.mehr__text--zu { display: none; }
+.mehr[open] .mehr__text--auf { display: none; }
+.mehr[open] .mehr__text--zu { display: inline; }
+
+.mehr #repos-rest { margin-top: 1.25rem; }
+
+/* Beim Aufklappen sanft einblenden */
+@media (prefers-reduced-motion: no-preference) {
+  .mehr[open] #repos-rest { animation: aufklappen .28s ease; }
+}
+@keyframes aufklappen {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: none; }
+}
+
 /* Kleine Zeile über dem Projektraster (Anzahl bzw. Hinweis bei Ladefehler) */
 .repos-status {
   font-family: var(--font-mono);

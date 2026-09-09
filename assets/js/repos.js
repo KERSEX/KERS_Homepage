@@ -8,7 +8,10 @@
 
   var BENUTZER = "KERSEX";
   var ZIEL = document.getElementById("repos");
+  var ZIEL_REST = document.getElementById("repos-rest");
   var STATUS = document.getElementById("repos-status");
+  var ZAHL = document.getElementById("repos-zahl");
+  var MEHR = document.getElementById("repos-mehr");
   if (!ZIEL) return;
 
   /* Eigene Texte, wo GitHub keine oder nur eine knappe Beschreibung hat.
@@ -27,9 +30,22 @@
       tags: ["HTML", "CSS", "GitHub Pages"],
       demo: { url: "https://kersex.github.io/KERS_Subsystems-Website/", label: "Live ansehen" }
     },
-    LocalChat4Fun: {
-      text: "Chat fürs lokale Netzwerk in Python: gemeinsamer Raum, private Nachrichten per /dm, TLS-Verschlüsselung, Login mit Passwort, Verlauf in SQLite und Dateiübertragung.",
-      tags: ["Python", "asyncio", "TLS", "SQLite"]
+    Karriereleiter: {
+      kicker: "Spiel",
+      text: "Arcade-Kletterspiel im Stil der Automaten von 1981 — nur dass hier nicht die Prinzessin gerettet wird, sondern die eigene Beförderungsurkunde. Der Chef wirft Kaffeetassen die Rampen hinunter. Alles steckt in einer einzigen index.html: Grafik, Sound und Musik entstehen zur Laufzeit.",
+      tags: ["Canvas 2D", "WebAudio", "Gamepad API"],
+      demo: { url: "https://kersex.github.io/Karriereleiter/", label: "Jetzt spielen" }
+    },
+    SellAndRun: {
+      titel: "Sell and Run",
+      kicker: "Spiel",
+      text: "Jump-’n’-Run im Synthwave-Look: als Vertriebler des Monats durch sechs Level, vom Büro bis ins Steuerparadies — immer knapp vor dem Steuerfahnder. Läuft direkt im Browser, mit Tastatur oder Controller.",
+      tags: ["JavaScript", "Jump ’n’ Run", "Controller"],
+      demo: { url: "https://kersex.github.io/SellAndRun/", label: "Jetzt spielen" }
+    },
+    KERS_Mods: {
+      text: "Mods für verschiedene Spiele.",
+      tags: ["Batchfile", "Modding"]
     },
     MovingHeadControllWithESP32: {
       titel: "Moving Head über ESP32",
@@ -60,15 +76,9 @@
     }
   };
 
-  var REIHENFOLGE = [
-    "KERS_Overlay",
-    "LocalChat4Fun",
-    "MovingHeadControllWithESP32",
-    "BetterPortal",
-    "KERS_Subsystems-Website",
-    "KERIA-AI",
-    "KERS_Homepage"
-  ];
+  /* Diese vier stehen immer offen, zwei pro Reihe. Alles andere landet im
+     aufklappbaren Bereich darunter, sortiert nach letzter Aktivität. */
+  var HERVORGEHOBEN = ["KERS_Overlay", "BetterPortal", "Karriereleiter", "SellAndRun"];
 
   function escape(text) {
     return String(text == null ? "" : text)
@@ -125,13 +135,8 @@
     return teile.join("");
   }
 
-  function sortiere(a, b) {
-    var ia = REIHENFOLGE.indexOf(a.name);
-    var ib = REIHENFOLGE.indexOf(b.name);
-    if (ia !== -1 && ib !== -1) return ia - ib;   // beide festgelegt
-    if (ia !== -1) return -1;                      // festgelegte zuerst
-    if (ib !== -1) return 1;
-    return new Date(b.pushed_at) - new Date(a.pushed_at); // Rest: zuletzt bearbeitet
+  function nachAktivitaet(a, b) {
+    return new Date(b.pushed_at) - new Date(a.pushed_at);
   }
 
   fetch("https://api.github.com/users/" + BENUTZER + "/repos?per_page=100&sort=pushed&type=owner", {
@@ -146,9 +151,29 @@
       var sichtbar = repos.filter(function (r) { return !r.fork && !r.archived && !r.private; });
       if (!sichtbar.length) throw new Error("keine Repositories");
 
-      sichtbar.sort(sortiere);
-      ZIEL.innerHTML = sichtbar.map(karte).join("");
+      // In hervorgehobene und übrige Projekte aufteilen
+      var vorne = [];
+      HERVORGEHOBEN.forEach(function (name) {
+        var treffer = sichtbar.filter(function (r) { return r.name === name; })[0];
+        if (treffer) vorne.push(treffer);
+      });
+      var uebrig = sichtbar.filter(function (r) { return vorne.indexOf(r) === -1; });
+      uebrig.sort(nachAktivitaet);
+
+      // Ist keines der vier da, lieber die statischen Karten stehen lassen
+      if (!vorne.length) throw new Error("keine hervorgehobenen Projekte gefunden");
+
+      ZIEL.innerHTML = vorne.map(karte).join("");
       ZIEL.setAttribute("data-quelle", "github");
+
+      if (ZIEL_REST) {
+        if (uebrig.length) {
+          ZIEL_REST.innerHTML = uebrig.map(karte).join("");
+          if (ZAHL) ZAHL.textContent = " (" + uebrig.length + ")";
+        } else if (MEHR) {
+          MEHR.hidden = true;
+        }
+      }
 
       if (STATUS) {
         STATUS.textContent = sichtbar.length + " öffentliche Repositories, direkt von GitHub geladen.";

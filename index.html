@@ -267,18 +267,12 @@
 
         <p class="repos-status" id="repos-status" hidden></p>
 
-        <div class="grid" id="repos" data-reveal>
+        <div class="grid grid--zwei" id="repos" data-reveal>
 
           <article class="card card--link">
             <p class="card__kicker">Hauptprojekt</p>
             <h3><a href="https://github.com/KERSEX/KERS_Overlay" rel="noopener" target="_blank">KERS Subsystems</a></h3>
-            <p>
-              Live-Telemetrie-Overlay für F1 26. Es hört auf den UDP-Strom des
-              Spiels und rechnet daraus Abstände, Reifen, Strafen und
-              Kampfgruppen aus — Timing Tower, Trackmap, Onboard, Battle-Boxen
-              und WM-Stand, jeder Baustein einzeln abschaltbar. Läuft als
-              Fenster über dem Spiel und als Quelle für OBS.
-            </p>
+            <p>Live-Telemetrie-Overlay für F1 26. Hört auf den UDP-Strom des Spiels und rechnet daraus Abstände, Reifen, Strafen und Kampfgruppen aus — Timing Tower, Trackmap, Onboard, Battle-Boxen und WM-Stand, jeder Baustein einzeln abschaltbar. Läuft über dem Spiel und als Quelle für OBS.</p>
             <div class="card__foot">
               <ul class="tags">
                 <li class="tag tag--accent">F1 26</li>
@@ -293,51 +287,8 @@
           </article>
 
           <article class="card card--link">
-            <h3><a href="https://github.com/KERSEX/LocalChat4Fun" rel="noopener" target="_blank">LocalChat4Fun</a></h3>
-            <p>
-              Chat fürs lokale Netzwerk in Python: gemeinsamer Raum, private
-              Nachrichten per <code>/dm</code>, TLS-Verschlüsselung, Login mit
-              Passwort, Verlauf in SQLite und Dateiübertragung. Server und
-              Client kommen mit <code>asyncio</code> und der Standardbibliothek aus.
-            </p>
-            <div class="card__foot">
-              <ul class="tags">
-                <li class="tag tag--accent">Python</li>
-                <li class="tag">asyncio</li>
-                <li class="tag">TLS</li>
-                <li class="tag">SQLite</li>
-              </ul>
-              <p class="card__links">
-                <a href="https://github.com/KERSEX/LocalChat4Fun" rel="noopener" target="_blank">Repository</a>
-              </p>
-            </div>
-          </article>
-
-          <article class="card card--link">
-            <h3><a href="https://github.com/KERSEX/MovingHeadControllWithESP32" rel="noopener" target="_blank">Moving Head über ESP32</a></h3>
-            <p>
-              Ansteuerung eines Moving Heads per DMX 512 mit drei oder mehr
-              ESP32. Bühnentechnik trifft Mikrocontroller — das Projekt, bei dem
-              man den Fehler tatsächlich leuchten sieht.
-            </p>
-            <div class="card__foot">
-              <ul class="tags">
-                <li class="tag tag--accent">ESP32</li>
-                <li class="tag">DMX 512</li>
-                <li class="tag">Python</li>
-              </ul>
-              <p class="card__links">
-                <a href="https://github.com/KERSEX/MovingHeadControllWithESP32" rel="noopener" target="_blank">Repository</a>
-              </p>
-            </div>
-          </article>
-
-          <article class="card card--link">
             <h3><a href="https://github.com/KERSEX/BetterPortal" rel="noopener" target="_blank">BetterPortal</a></h3>
-            <p>
-              Ein besseres Overlay für die Skylanders-Portal-Emulation in
-              RPCS3.
-            </p>
+            <p>Ein besseres Overlay für die Skylanders-Portal-Emulation in RPCS3.</p>
             <div class="card__foot">
               <ul class="tags">
                 <li class="tag tag--accent">Python</li>
@@ -351,17 +302,57 @@
           </article>
 
           <article class="card card--link">
+            <p class="card__kicker">Spiel</p>
+            <h3><a href="https://github.com/KERSEX/Karriereleiter" rel="noopener" target="_blank">Karriereleiter</a></h3>
+            <p>Arcade-Kletterspiel im Stil der Automaten von 1981 — nur dass hier nicht die Prinzessin gerettet wird, sondern die eigene Beförderungsurkunde. Der Chef wirft Kaffeetassen die Rampen hinunter. Alles steckt in einer einzigen <code>index.html</code>: Grafik, Sound und Musik entstehen zur Laufzeit.</p>
+            <div class="card__foot">
+              <ul class="tags">
+                <li class="tag tag--accent">Canvas 2D</li>
+                <li class="tag">WebAudio</li>
+                <li class="tag">Gamepad API</li>
+              </ul>
+              <p class="card__links">
+                <a href="https://github.com/KERSEX/Karriereleiter" rel="noopener" target="_blank">Repository</a>
+                <a href="https://kersex.github.io/Karriereleiter/" rel="noopener" target="_blank">Jetzt spielen</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="card card--link">
+            <p class="card__kicker">Spiel</p>
+            <h3><a href="https://github.com/KERSEX/SellAndRun" rel="noopener" target="_blank">Sell and Run</a></h3>
+            <p>Jump-’n’-Run im Synthwave-Look: als Vertriebler des Monats durch sechs Level, vom Büro bis ins Steuerparadies — immer knapp vor dem Steuerfahnder. Läuft direkt im Browser, mit Tastatur oder Controller.</p>
+            <div class="card__foot">
+              <ul class="tags">
+                <li class="tag tag--accent">JavaScript</li>
+                <li class="tag">Jump ’n’ Run</li>
+                <li class="tag">Controller</li>
+              </ul>
+              <p class="card__links">
+                <a href="https://github.com/KERSEX/SellAndRun" rel="noopener" target="_blank">Repository</a>
+                <a href="https://kersex.github.io/SellAndRun/" rel="noopener" target="_blank">Jetzt spielen</a>
+              </p>
+            </div>
+          </article>
+
+        </div>
+
+        <details class="mehr" id="repos-mehr">
+          <summary class="mehr__schalter">
+            <span class="mehr__text mehr__text--auf">Weitere Projekte anzeigen<span class="mehr__zahl" id="repos-zahl"> (7)</span></span>
+            <span class="mehr__text mehr__text--zu">Weniger anzeigen</span>
+            <svg class="mehr__pfeil" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+
+          <div class="grid grid--zwei" id="repos-rest">
+
+          <article class="card card--link">
             <h3><a href="https://github.com/KERSEX/KERS_Subsystems-Website" rel="noopener" target="_blank">Projektseite zu KERS Subsystems</a></h3>
-            <p>
-              Die Website zum Overlay: eine Datei plus Assets, kein Build-Schritt,
-              keine Abhängigkeiten. Schriften, Logo und Skript liegen im Repo,
-              damit zur Laufzeit nichts von einem CDN nachgeladen wird.
-            </p>
+            <p>Die Website zum Overlay: eine Datei plus Assets, kein Build-Schritt, keine Abhängigkeiten. Schriften, Logo und Skript liegen im Repo, damit zur Laufzeit nichts von einem CDN nachgeladen wird.</p>
             <div class="card__foot">
               <ul class="tags">
                 <li class="tag tag--accent">HTML</li>
                 <li class="tag">CSS</li>
-                <li class="tag">JavaScript</li>
                 <li class="tag">GitHub Pages</li>
               </ul>
               <p class="card__links">
@@ -372,12 +363,38 @@
           </article>
 
           <article class="card card--link">
+            <h3><a href="https://github.com/KERSEX/MovingHeadControllWithESP32" rel="noopener" target="_blank">Moving Head über ESP32</a></h3>
+            <p>Ansteuerung eines Moving Heads per DMX 512 mit drei oder mehr ESP32. Bühnentechnik trifft Mikrocontroller.</p>
+            <div class="card__foot">
+              <ul class="tags">
+                <li class="tag tag--accent">ESP32</li>
+                <li class="tag">DMX 512</li>
+                <li class="tag">Python</li>
+              </ul>
+              <p class="card__links">
+                <a href="https://github.com/KERSEX/MovingHeadControllWithESP32" rel="noopener" target="_blank">Repository</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="card card--link">
+            <h3><a href="https://github.com/KERSEX/KERS_Mods" rel="noopener" target="_blank">KERS_Mods</a></h3>
+            <p>Mods für verschiedene Spiele.</p>
+            <div class="card__foot">
+              <ul class="tags">
+                <li class="tag tag--accent">Batchfile</li>
+                <li class="tag">Modding</li>
+              </ul>
+              <p class="card__links">
+                <a href="https://github.com/KERSEX/KERS_Mods" rel="noopener" target="_blank">Repository</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="card card--link">
             <p class="card__kicker">Experiment</p>
             <h3><a href="https://github.com/KERSEX/KERIA-AI" rel="noopener" target="_blank">KERIA-AI</a></h3>
-            <p>
-              Versuch, einen deutschsprachigen Chatbot zum Laufen zu bringen.
-              Offenes Bastelprojekt, mehr Lernen als fertiges Produkt.
-            </p>
+            <p>Versuch, einen deutschsprachigen Chatbot zum Laufen zu bringen. Offenes Bastelprojekt, mehr Lernen als fertiges Produkt.</p>
             <div class="card__foot">
               <ul class="tags">
                 <li class="tag tag--accent">Python</li>
@@ -392,11 +409,7 @@
 
           <article class="card card--link">
             <h3><a href="https://github.com/KERSEX/KERS_Homepage" rel="noopener" target="_blank">Diese Homepage</a></h3>
-            <p>
-              Statische Seite ohne Framework und ohne Build-Schritt: reines
-              HTML, CSS und ein bisschen JavaScript. Läuft direkt über GitHub
-              Pages, inklusive Light-/Dark-Theme.
-            </p>
+            <p>Statische Seite ohne Framework und ohne Build-Schritt: HTML, CSS und etwas JavaScript, direkt über GitHub Pages.</p>
             <div class="card__foot">
               <ul class="tags">
                 <li class="tag tag--accent">HTML</li>
@@ -409,7 +422,34 @@
             </div>
           </article>
 
-        </div>
+          <article class="card card--link">
+            <h3><a href="https://github.com/KERSEX/Wine-Launcher" rel="noopener" target="_blank">Wine-Launcher</a></h3>
+            <p>Älteres Projekt — nicht der Emulator, sondern ein eigener Launcher.</p>
+            <div class="card__foot">
+              <ul class="tags">
+                <li class="tag tag--accent">HTML</li>
+              </ul>
+              <p class="card__links">
+                <a href="https://github.com/KERSEX/Wine-Launcher" rel="noopener" target="_blank">Repository</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="card card--link">
+            <h3><a href="https://github.com/KERSEX/FusionOfSafetensorModells" rel="noopener" target="_blank">FusionOfSafetensorModells</a></h3>
+            <p>Kleines Werkzeug zum Zusammenführen von Safetensor-Modellen.</p>
+            <div class="card__foot">
+              <ul class="tags">
+                <li class="tag tag--accent">Python</li>
+              </ul>
+              <p class="card__links">
+                <a href="https://github.com/KERSEX/FusionOfSafetensorModells" rel="noopener" target="_blank">Repository</a>
+              </p>
+            </div>
+          </article>
+
+          </div>
+        </details>
 
         <p style="margin-top:2rem;">
           <a class="btn btn--ghost" href="https://github.com/KERSEX" rel="me noopener" target="_blank">
